@@ -1,26 +1,48 @@
-// store.js: a tiny "database" kept in one JSON file. Good for learning and small demos.
-// Every change rewrites the whole file, so it is not built for many people writing at once.
-// When you outgrow it, the guide shows where a real database (SQLite, PostgreSQL, MongoDB) fits in.
+// store.js: a JSON file store with an in-memory fallback for read-only serverless environments.
 
 const fs = require('node:fs');
 const path = require('node:path');
 
 function createStore(file, seed = []) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (!fs.existsSync(file)) {
-    fs.writeFileSync(file, JSON.stringify(seed, null, 2));   // first run: start from the seed data
+  let memoryItems = Array.isArray(seed) ? [...seed] : [];
+  let fileReady = false;
+
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    if (!fs.existsSync(file)) {
+      fs.writeFileSync(file, JSON.stringify(memoryItems, null, 2));
+    }
+    fileReady = true;
+  } catch (err) {
+    console.warn(`Store falling back to in-memory storage (${err.code || err.message})`);
   }
+
   return {
-    // Every record, read fresh from the file.
     all() {
-      const raw = fs.readFileSync(file, 'utf8');
-      return raw.trim() ? JSON.parse(raw) : [];
+      if (!fileReady) {
+        return [...memoryItems];
+      }
+      try {
+        const raw = fs.readFileSync(file, 'utf8');
+        const parsed = raw.trim() ? JSON.parse(raw) : [];
+        memoryItems = Array.isArray(parsed) ? parsed : [];
+        return [...memoryItems];
+      } catch {
+        return [...memoryItems];
+      }
     },
-    // Replace the whole list. Writing to a temporary file first means a crash never leaves half a file.
     save(items) {
-      const tmp = `${file}.tmp`;
-      fs.writeFileSync(tmp, JSON.stringify(items, null, 2));
-      fs.renameSync(tmp, file);
+      memoryItems = Array.isArray(items) ? [...items] : [];
+      if (!fileReady) return;
+
+      try {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        const tmp = `${file}.tmp`;
+        fs.writeFileSync(tmp, JSON.stringify(memoryItems, null, 2));
+        fs.renameSync(tmp, file);
+      } catch (err) {
+        console.warn(`Could not persist notes to disk (${err.code || err.message})`);
+      }
     },
   };
 }
