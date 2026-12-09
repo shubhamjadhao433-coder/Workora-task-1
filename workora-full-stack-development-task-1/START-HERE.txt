@@ -1,0 +1,90 @@
+WORKORA TASK KIT
+Full Stack Development - Task 1 of 7: Quick Note Application
+============================================================================
+
+WHAT THIS TASK IS ABOUT
+-----------------------
+You will build Quick Notes: a Node.js and Express server with a JSON API to
+list, add and delete notes, and a web page that talks to it with fetch()
+without reloading. Then you will put the code on GitHub and the app online.
+
+IN THIS KIT
+-----------
+- START-HERE.txt
+    This guide. Read it first.
+- 1-notes-app-guide.pdf
+    What you will build, how the page and server talk, the API contract,
+    step-by-step help for every TODO, testing, common problems, and how to
+    put it on GitHub and online.
+- starter/
+    The project to build on: server.js (the API), public/ (the page),
+    store.js (keeps the notes in a JSON file), check-api.mjs (tests your
+    API: npm run check), requests.http (sample requests) and README.md (fill
+    it in for GitHub).
+
+HOW TO WORK THROUGH IT
+----------------------
+1.  Read 1-notes-app-guide.pdf up to "Get the starter running".
+2.  Install Node.js 22 or newer. In the starter folder run npm install, then
+    npm run dev, and open http://localhost:3000.
+3.  Build the POST and DELETE routes in server.js (TODO 1 and 2). Run npm
+    run check in a second terminal to see what passes.
+4.  Finish public/app.js so the page saves and deletes notes without
+    reloading (TODO 3 and 4).
+5.  Style the notes in public/style.css (TODO 5), then work through the test
+    plan in the guide, including a phone-sized window.
+6.  Fill in README.md, push the project to GitHub, deploy it on Render, then
+    run "node check-api.mjs https://your-app.onrender.com" against your live
+    address.
+
+WHAT TO HAND IN
+---------------
+- Your GitHub repository link and your live app address (for example on
+  Render). Put the live address at the top of your README as well.
+- Make your GitHub repository public, then open both links in a private
+  (incognito) window before you submit. If GitHub shows "404" or the app
+  asks you to sign in, the reviewer cannot open it either.
+
+QUICK CHECK BEFORE YOU SUBMIT
+-----------------------------
+[ ] npm run check passes every check against your live address.
+[ ] Saving and deleting work without the page reloading.
+[ ] A note with HTML in it (such as <b>hi</b>) shows as plain text.
+[ ] The page works on a phone-sized screen.
+[ ] README.md has the live link, a screenshot, how to run it and the API
+    routes.
+
+TRUSTED PLACES TO LOOK THINGS UP
+--------------------------------
+- Node.js: learn
+    https://nodejs.org/en/learn
+    Official tutorials: running JavaScript on the server, npm, modules and
+    environment variables.
+- Express: routing
+    https://expressjs.com/en/guide/routing.html
+    How app.get(), app.post() and app.delete(), route parameters and
+    responses work.
+- MDN: Using the Fetch API
+    https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    Sending requests from the page, reading JSON answers and handling
+    errors.
+- MDN: HTTP response status codes
+    https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+    What 200, 201, 204, 400, 401, 404, 409 and the other codes mean.
+- Render: deploy a Node Express app
+    https://render.com/docs/deploy-node-express-app
+    The official steps for putting an Express server online with Render.
+
+PLEASE NOTE
+-----------
+- The starter needs Node.js 22 or newer, and the internet once for npm
+  install. On Windows, run the commands in the VS Code terminal or
+  PowerShell.
+- Files the app writes are wiped when a free server restarts or you deploy
+  again, so data saved on the live app can disappear. That is expected for
+  this task; the guide explains where a real database fits in.
+
+----------------------------------------------------------------------------
+Workora made these files for internship practice. The people, patients,
+companies and events in them are made up. You may keep your finished work in
+your portfolio.

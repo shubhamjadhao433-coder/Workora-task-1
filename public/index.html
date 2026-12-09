@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Notes</title>
+  <meta name="description" content="A fast, clean notes workspace for capturing and managing short notes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </span>
+        <span class="brand-name">Quick Notes</span>
+      </a>
+      <p class="topbar-count" id="count" aria-live="polite">Loading notes...</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="composer-panel" aria-label="Create a note">
+      <div class="panel-header">
+        <h1>New note</h1>
+        <p class="panel-subtitle">Capture a thought, task, or reminder up to 500 characters.</p>
+      </div>
+
+      <form id="note-form" class="composer" autocomplete="off">
+        <label for="note-text" class="visually-hidden">Note text</label>
+        <textarea
+          id="note-text"
+          name="text"
+          rows="5"
+          maxlength="500"
+          placeholder="Write your note here..."
+          required
+        ></textarea>
+
+        <div class="composer-footer">
+          <div class="composer-meta">
+            <span class="char-count" id="chars">0 / 500</span>
+            <span class="shortcut-hint" aria-hidden="true">Ctrl + Enter to save</span>
+          </div>
+          <button type="submit" id="save" class="btn-primary">Save note</button>
+        </div>
+
+        <p class="error-banner" id="form-error" role="alert" hidden></p>
+      </form>
+    </aside>
+
+    <section class="notes-panel" aria-label="Saved notes">
+      <div class="notes-toolbar">
+        <h2>Saved notes</h2>
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <label for="search" class="visually-hidden">Search notes</label>
+          <input id="search" type="search" placeholder="Filter notes..." autocomplete="off">
+        </div>
+      </div>
+
+      <div id="loading" class="loading-grid" aria-live="polite">
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-line skeleton-line-lg"></div>
+          <div class="skeleton-line skeleton-line-md"></div>
+          <div class="skeleton-line skeleton-line-sm"></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-line skeleton-line-lg"></div>
+          <div class="skeleton-line skeleton-line-md"></div>
+          <div class="skeleton-line skeleton-line-sm"></div>
+        </div>
+      </div>
+
+      <div id="load-error" class="load-error" role="alert" hidden>
+        <p id="load-error-text">Could not load your notes. Please check that the server is running.</p>
+        <button type="button" id="retry-load" class="btn-secondary">Try again</button>
+      </div>
+
+      <ul id="notes" class="notes"></ul>
+
+      <div class="empty-state" id="empty" hidden>
+        <p class="empty-title" id="empty-title">No notes yet</p>
+        <p class="empty-copy" id="empty-copy">Write your first note on the left and save it to see it appear here.</p>
+        <button type="button" id="clear-search" class="btn-secondary" hidden>Clear filter</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
